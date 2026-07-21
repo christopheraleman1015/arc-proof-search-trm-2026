@@ -26,7 +26,10 @@ def main() -> int:
     dataset_metadata = json.loads((SOURCE / "dataset-metadata.json").read_text(encoding="utf-8"))
     assert notebook["nbformat"] == 4
     assert kernel_metadata["enable_gpu"] == "true"
+    assert kernel_metadata["machine_shape"] == "nvidiaL4"
     assert kernel_metadata["enable_internet"] == "false"
+    assert kernel_metadata["competition_sources"] == ["arc-prize-2026-arc-agi-2"]
+    assert "env.setdefault('TRM_WORLD_SIZE', '4')" in NOTEBOOK.read_text(encoding="utf-8")
     assert dataset_metadata["licenses"] == [{"name": "MIT"}]
     for index, cell in enumerate(notebook["cells"]):
         if cell["cell_type"] == "code":
