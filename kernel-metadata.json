@@ -1,0 +1,18 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/arc-proof-search-trm-2026",
+  "title": "ARC Proof Search + TRM 2026",
+  "code_file": "arc-proof-search-trm-2026.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "false",
+  "enable_gpu": "true",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "YOUR_KAGGLE_USERNAME/arc-proof-search-trm-2026-source",
+    "cpmpml/arc-prize-trm-031"
+  ],
+  "competition_sources": [
+    "arc-prize-2026-arc-agi-2"
+  ],
+  "kernel_sources": []
+}

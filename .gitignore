@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+submission.json
+proof_submission.json
+trm_submission.json
+proof_search_runtime/
+trm_runtime/
+trm_data/
+trm_output/
