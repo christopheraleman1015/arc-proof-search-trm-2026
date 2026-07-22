@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -42,6 +43,7 @@ def main() -> int:
 
     key_files = [
         "arc_proof_search.py",
+        "bootstrap_runtime.py",
         "icecuber_adapter.py",
         "run_entry.py",
         "trm_runtime.py",
@@ -82,8 +84,19 @@ def main() -> int:
         temp = Path(temp_name)
         input_root = temp / "input"
         working = temp / "working"
+        packed_source = temp / "packed_source"
         input_root.mkdir()
         working.mkdir()
+        packed_source.mkdir()
+        for directory in ("third_party", "wheels"):
+            shutil.make_archive(
+                str(packed_source / directory),
+                "zip",
+                root_dir=SOURCE / directory,
+            )
+        run([sys.executable, str(SOURCE / "bootstrap_runtime.py"), str(packed_source)])
+        assert (packed_source / "third_party" / "TinyRecursiveModels" / "LICENSE").is_file()
+        assert len(list((packed_source / "wheels").glob("*.whl"))) >= 8
         challenge = input_root / "arc-agi-2_test_challenges.json"
         checkpoint = input_root / "step_220708"
         trm_candidate = temp / "trm.json"
@@ -110,7 +123,7 @@ def main() -> int:
         ])
         result = json.loads(merged.read_text(encoding="utf-8"))
         assert result == tiny_submission
-    print("PASS: fresh TRM dry-run patch and two-attempt merge smoke test")
+    print("PASS: Kaggle archive bootstrap, TRM patch, and two-attempt merge smoke test")
     print("PASS: bundle is ready for authenticated Kaggle upload")
     return 0
 
