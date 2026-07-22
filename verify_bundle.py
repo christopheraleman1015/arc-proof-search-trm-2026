@@ -31,6 +31,10 @@ def main() -> int:
     assert kernel_metadata["competition_sources"] == ["arc-prize-2026-arc-agi-2"]
     assert "env.setdefault('TRM_WORLD_SIZE', '4')" in NOTEBOOK.read_text(encoding="utf-8")
     assert dataset_metadata["licenses"] == [{"name": "MIT"}]
+    owner = kernel_metadata["id"].split("/", 1)[0]
+    assert owner and owner != "YOUR_KAGGLE_USERNAME"
+    assert dataset_metadata["id"] == f"{owner}/arc-proof-search-trm-2026-source"
+    assert kernel_metadata["dataset_sources"][0] == dataset_metadata["id"]
     for index, cell in enumerate(notebook["cells"]):
         if cell["cell_type"] == "code":
             compile("".join(cell["source"]), f"notebook-cell-{index}", "exec")
