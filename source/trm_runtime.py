@@ -97,6 +97,9 @@ def patch_trm_source(source: Path, runtime: Path) -> Path:
             "from adam_atan2_pytorch import AdamAtan2"
         ),
         "AdamATan2(": "AdamAtan2(",
+        "AdamAtan2(\n                model.parameters(),\n                lr=0,": (
+            "AdamAtan2(\n                model.parameters(),\n                lr=config.lr,"
+        ),
         "if config.checkpoint_path is None or wandb.run is None:": (
             "if config.checkpoint_path is None:"
         ),

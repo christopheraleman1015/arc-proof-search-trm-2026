@@ -27,7 +27,7 @@ def main() -> int:
     dataset_metadata = json.loads((SOURCE / "dataset-metadata.json").read_text(encoding="utf-8"))
     assert notebook["nbformat"] == 4
     assert kernel_metadata["enable_gpu"] == "true"
-    assert kernel_metadata["machine_shape"] == "nvidiaL4"
+    assert kernel_metadata["machine_shape"] == "NvidiaL4"
     assert kernel_metadata["enable_internet"] == "false"
     assert kernel_metadata["competition_sources"] == ["arc-prize-2026-arc-agi-2"]
     assert "env.setdefault('TRM_WORLD_SIZE', '4')" in NOTEBOOK.read_text(encoding="utf-8")
@@ -115,6 +115,8 @@ def main() -> int:
         environment["TRM_CHECKPOINT"] = str(checkpoint)
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
         run([sys.executable, str(SOURCE / "trm_runtime.py"), "--dry-run"], env=environment)
+        patched_pretrain = (working / "trm_runtime" / "pretrain.py").read_text(encoding="utf-8")
+        assert patched_pretrain.count("lr=config.lr,  # Needs to be set by scheduler") == 2
         run([
             sys.executable,
             str(SOURCE / "merge_submissions.py"),
