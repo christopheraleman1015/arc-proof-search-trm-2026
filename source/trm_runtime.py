@@ -119,7 +119,7 @@ def patch_trm_source(source: Path, runtime: Path) -> Path:
         if stripped.startswith("wandb.init("):
             lines.append(f"{line[:len(line) - len(line.lstrip())]}print('offline TRM run')")
         elif stripped.startswith("wandb.log("):
-            lines.append(line.replace("wandb.log(", "print("))
+            lines.append(f"{line[:len(line) - len(line.lstrip())]}pass  # wandb log disabled")
         else:
             lines.append(line)
     entry.write_text("\n".join(lines) + "\n", encoding="utf-8")

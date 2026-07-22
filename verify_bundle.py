@@ -117,6 +117,8 @@ def main() -> int:
         run([sys.executable, str(SOURCE / "trm_runtime.py"), "--dry-run"], env=environment)
         patched_pretrain = (working / "trm_runtime" / "pretrain.py").read_text(encoding="utf-8")
         assert patched_pretrain.count("lr=config.lr,  # Needs to be set by scheduler") == 2
+        assert patched_pretrain.count("pass  # wandb log disabled") == 3
+        assert "wandb.log(" not in patched_pretrain
         run([
             sys.executable,
             str(SOURCE / "merge_submissions.py"),
