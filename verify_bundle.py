@@ -31,7 +31,9 @@ def main() -> int:
     assert kernel_metadata["enable_internet"] == "false"
     assert kernel_metadata["competition_sources"] == ["arc-prize-2026-arc-agi-2"]
     assert "env.setdefault('TRM_WORLD_SIZE', '4')" in NOTEBOOK.read_text(encoding="utf-8")
-    assert dataset_metadata["licenses"] == [{"name": "MIT"}]
+    assert dataset_metadata["licenses"] == [{"name": "other"}]
+    assert "MIT-0" in dataset_metadata["description"]
+    assert "MIT licenses" in dataset_metadata["description"]
     owner = kernel_metadata["id"].split("/", 1)[0]
     assert owner and owner != "YOUR_KAGGLE_USERNAME"
     assert dataset_metadata["id"] == f"{owner}/arc-proof-search-trm-2026-source"

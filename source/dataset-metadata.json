@@ -1,9 +1,10 @@
 {
   "title": "ARC Proof Search TRM 2026 Source",
   "id": "christopherdaleman/arc-proof-search-trm-2026-source",
+  "description": "Reproducible source for the ARC Proof Search + TRM 2026 entry. Original code is MIT-0; bundled Tiny Recursive Models and Icecuber components retain their MIT licenses. Exact license texts and third-party notices are included.",
   "licenses": [
     {
-      "name": "MIT"
+      "name": "other"
     }
   ]
 }
