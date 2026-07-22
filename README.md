@@ -9,6 +9,8 @@ demonstrations, and then emits exactly two validated output grids per test.
 
 ## Honest Benchmarks
 
+- Official ARC Prize 2026 ARC-AGI-2 submission: 1.67 public score
+  (submission `54904349`, completed July 22, 2026).
 - Symbolic-only development: 8/216 exact outputs (3.70%).
 - Icecuber top-two development: 70/216 exact outputs (32.41%).
 - Proof-first ensemble development: 71/216 exact outputs (32.87%).
@@ -25,12 +27,13 @@ python verify_bundle.py
 The verifier checks notebook syntax, metadata, offline wheels, source and
 license inventory, the TRM runtime patch, and the final two-attempt merge.
 
-## Kaggle Upload
+## Kaggle Entry
 
-Replace `YOUR_KAGGLE_USERNAME` in `source/dataset-metadata.json` and
-`kernel-metadata.json`, create the source dataset, and push the notebook with
-`cpmpml/arc-prize-trm-031` and the official 2026 competition attached. An
-authenticated Kaggle account must first accept the competition rules.
+The submitted notebook is
+https://www.kaggle.com/code/christopherdaleman/arc-proof-search-trm-2026 and
+the public source dataset is
+https://www.kaggle.com/datasets/christopherdaleman/arc-proof-search-trm-2026-source.
+See `SUBMISSION_RECEIPT.md` for the scored-entry audit.
 
 Original code is MIT-0. Bundled TRM and Icecuber components retain their MIT
 licenses. See `source/THIRD_PARTY_NOTICES.md`.

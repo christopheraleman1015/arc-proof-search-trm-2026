@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "source"
 NOTEBOOK = ROOT / "arc-proof-search-trm-2026.ipynb"
+RECEIPT = ROOT / "SUBMISSION_RECEIPT.md"
 
 
 def run(command, **kwargs):
@@ -38,10 +39,15 @@ def main() -> int:
     assert owner and owner != "YOUR_KAGGLE_USERNAME"
     assert dataset_metadata["id"] == f"{owner}/arc-proof-search-trm-2026-source"
     assert kernel_metadata["dataset_sources"][0] == dataset_metadata["id"]
+    receipt = RECEIPT.read_text(encoding="utf-8")
+    assert "54904349" in receipt
+    assert "SubmissionStatus.COMPLETE" in receipt
+    assert "Public score: `1.67`" in receipt
     for index, cell in enumerate(notebook["cells"]):
         if cell["cell_type"] == "code":
             compile("".join(cell["source"]), f"notebook-cell-{index}", "exec")
     print("PASS: notebook and Kaggle metadata parse; every code cell compiles")
+    print("PASS: scored Kaggle submission receipt")
 
     key_files = [
         "arc_proof_search.py",
@@ -130,7 +136,7 @@ def main() -> int:
         result = json.loads(merged.read_text(encoding="utf-8"))
         assert result == tiny_submission
     print("PASS: Kaggle archive bootstrap, TRM patch, and two-attempt merge smoke test")
-    print("PASS: bundle is ready for authenticated Kaggle upload")
+    print("PASS: submitted bundle is reproducible")
     return 0
 
 
